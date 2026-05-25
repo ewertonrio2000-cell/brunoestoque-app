@@ -24,7 +24,7 @@ const pixelFont = Press_Start_2P({
 })
 
 export const metadata: Metadata = {
-  title: "Estoque App",
+  title: "BR-INFO ESTOQUE",
   description: "Gestão de estoque, vendas e repasses a parceiros",
 }
 

@@ -97,10 +97,10 @@ export function AppSidebar({ role }: { role: UserRole }) {
           className="group flex items-center gap-2 px-2 py-2 text-base font-semibold"
         >
           <QuestionBlock className="size-7 transition-transform group-hover:animate-pixel-spin" />
-          <span className="retro-logo-text text-[11px] leading-tight">
-            ESTOQUE
+          <span className="retro-logo-text text-[10px] leading-tight">
+            BR-INFO
             <br />
-            APP
+            ESTOQUE
           </span>
         </Link>
       </SidebarHeader>
