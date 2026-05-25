@@ -15,6 +15,8 @@ import {
   Wallet,
 } from "lucide-react"
 
+import { QuestionBlock } from "@/components/visual/retro-sprites"
+
 import {
   Sidebar,
   SidebarContent,
@@ -92,10 +94,14 @@ export function AppSidebar({ role }: { role: UserRole }) {
       <SidebarHeader>
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 px-2 py-2 text-base font-semibold"
+          className="group flex items-center gap-2 px-2 py-2 text-base font-semibold"
         >
-          <Package className="size-5" />
-          <span>Estoque App</span>
+          <QuestionBlock className="size-7 transition-transform group-hover:animate-pixel-spin" />
+          <span className="retro-logo-text text-[11px] leading-tight">
+            ESTOQUE
+            <br />
+            APP
+          </span>
         </Link>
       </SidebarHeader>
       <SidebarContent>

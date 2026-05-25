@@ -128,3 +128,94 @@
     @apply font-sans;
   }
 }
+
+/* ============================================================ */
+/* Tema retrô gaming: animações + utilitários                   */
+/* ============================================================ */
+
+@keyframes retro-float {
+  0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+  50%      { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+}
+
+@keyframes retro-float-slow {
+  0%, 100% { transform: translateY(0px) translateX(0); }
+  33%      { transform: translateY(-8px) translateX(4px); }
+  66%      { transform: translateY(4px) translateX(-4px); }
+}
+
+@keyframes retro-pulse-neon {
+  0%, 100% { opacity: var(--base-opacity, 0.1); filter: drop-shadow(0 0 2px currentColor); }
+  50%      { opacity: calc(var(--base-opacity, 0.1) * 1.8); filter: drop-shadow(0 0 8px currentColor); }
+}
+
+@keyframes retro-pixel-spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes retro-coin-flip {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.2); }
+}
+
+.animate-float       { animation: retro-float 4s ease-in-out infinite; }
+.animate-float-slow  { animation: retro-float-slow 7s ease-in-out infinite; }
+.animate-pulse-neon  { animation: retro-pulse-neon 2.4s ease-in-out infinite; }
+.animate-pixel-spin  { animation: retro-pixel-spin 8s linear infinite; }
+.animate-coin-flip   { animation: retro-coin-flip 1.8s ease-in-out infinite; }
+
+/* Card "arcade": brilho sutil ao hover */
+.retro-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.retro-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px hsl(var(--ring) / 0.15),
+    0 8px 24px -8px hsl(var(--ring) / 0.25);
+}
+
+/* Botão "press start": shimmer no hover */
+.retro-cta {
+  position: relative;
+  overflow: hidden;
+}
+.retro-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 600ms ease;
+  pointer-events: none;
+}
+.retro-cta:hover::after { transform: translateX(100%); }
+
+/* Logo pixelizado com glow neon */
+.retro-logo-text {
+  font-family: var(--font-pixel, ui-monospace, "Courier New", monospace);
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 0 6px hsl(var(--ring) / 0.35),
+    0 0 12px hsl(var(--ring) / 0.15);
+}
+
+/* Respeita preferências de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-pulse-neon,
+  .animate-pixel-spin,
+  .animate-coin-flip,
+  .retro-cta::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
