@@ -7,6 +7,7 @@ import {
   Box,
   Building2,
   LayoutDashboard,
+  LogOut,
   Package,
   Receipt,
   Settings,
@@ -15,11 +16,13 @@ import {
   Wallet,
 } from "lucide-react"
 
+import { logoutAction } from "@/app/actions/auth"
 import { QuestionBlock } from "@/components/visual/retro-sprites"
 
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -142,6 +145,25 @@ export function AppSidebar({ role }: { role: UserRole }) {
           )
         })}
       </SidebarContent>
+      <SidebarFooter>
+        <form action={logoutAction}>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                render={
+                  <button
+                    type="submit"
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive w-full cursor-pointer"
+                  >
+                    <LogOut className="size-4" />
+                    <span>Sair</span>
+                  </button>
+                }
+              />
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </form>
+      </SidebarFooter>
     </Sidebar>
   )
 }

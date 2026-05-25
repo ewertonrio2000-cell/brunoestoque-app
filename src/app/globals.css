@@ -166,15 +166,16 @@
 .animate-pixel-spin  { animation: retro-pixel-spin 8s linear infinite; }
 .animate-coin-flip   { animation: retro-coin-flip 1.8s ease-in-out infinite; }
 
-/* Sprite de background: forte no light, suave no dark, com drop-shadow */
+/* Sprite de background: opacidade alta + drop-shadow forte pra destacar */
 .retro-bg-sprite {
-  opacity: 0.42;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25))
-          drop-shadow(0 0 1px rgba(0, 0, 0, 0.25));
+  opacity: 0.85 !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35))
+          drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
 }
 .dark .retro-bg-sprite {
-  opacity: 0.22;
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.15));
+  opacity: 0.55 !important;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.35))
+          drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 /* Card "arcade": brilho sutil ao hover */
