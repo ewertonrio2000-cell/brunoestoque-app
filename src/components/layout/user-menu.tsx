@@ -1,12 +1,11 @@
 "use client"
 
-import { LogOut, User } from "lucide-react"
+import { LogOut } from "lucide-react"
 
 import {
   Avatar,
   AvatarFallback,
 } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,12 +25,14 @@ interface Props {
 }
 
 function initials(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() ?? "")
-    .join("") || "?"
+  return (
+    name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase() ?? "")
+      .join("") || "?"
+  )
 }
 
 export function UserMenu({ fullName, email, role }: Props) {
@@ -41,36 +42,37 @@ export function UserMenu({ fullName, email, role }: Props) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" className="h-9 gap-2 px-2">
-            <Avatar className="size-7">
-              <AvatarFallback>{initials(displayName)}</AvatarFallback>
+          <button
+            type="button"
+            aria-label="Menu do usuário"
+            className="hover:bg-muted focus-visible:ring-ring/50 inline-flex items-center justify-center rounded-full p-0.5 outline-none transition-colors focus-visible:ring-2"
+          >
+            <Avatar className="size-8">
+              <AvatarFallback className="text-xs font-semibold">
+                {initials(displayName)}
+              </AvatarFallback>
             </Avatar>
-            <div className="hidden text-left sm:block">
-              <p className="text-sm leading-tight font-medium">
-                {displayName}
-              </p>
-              <p className="text-muted-foreground text-xs leading-tight">
-                {USER_ROLE_LABELS[role]}
-              </p>
-            </div>
-          </Button>
+          </button>
         }
       />
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel>
           <div className="font-medium">{displayName}</div>
-          <div className="text-muted-foreground text-xs">{email}</div>
+          <div className="text-muted-foreground text-xs font-normal">
+            {email}
+          </div>
+          <div className="text-muted-foreground text-xs font-normal">
+            {USER_ROLE_LABELS[role]}
+          </div>
         </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
-          <User className="size-4" />
-          Meu perfil
-        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <form action={logoutAction}>
           <DropdownMenuItem
             render={
-              <button type="submit" className="w-full cursor-pointer">
+              <button
+                type="submit"
+                className="text-destructive focus:text-destructive w-full cursor-pointer"
+              >
                 <LogOut className="size-4" />
                 Sair
               </button>
