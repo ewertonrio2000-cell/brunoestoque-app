@@ -15,7 +15,7 @@ export default async function AppLayout({
   return (
     <SidebarProvider>
       <AppSidebar role={user.profile.role} />
-      <SidebarInset className="!bg-transparent">
+      <SidebarInset>
         <AppHeader
           fullName={user.profile.full_name}
           email={user.email}

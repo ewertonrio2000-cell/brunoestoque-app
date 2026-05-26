@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google"
 
 import { Providers } from "@/providers"
-import { RetroBackground } from "@/components/visual/retro-background"
 import { CursorTrail } from "@/components/visual/cursor-trail"
 import "./globals.css"
 
@@ -36,15 +35,12 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} bg-background h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="text-foreground relative flex min-h-full flex-col bg-transparent">
+      <body className="bg-background text-foreground relative flex min-h-full flex-col">
         <Providers>
-          <RetroBackground />
-          <div className="relative z-10 flex min-h-full flex-1 flex-col">
-            {children}
-          </div>
+          {children}
           <CursorTrail />
         </Providers>
       </body>
