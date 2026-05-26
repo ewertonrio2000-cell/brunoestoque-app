@@ -36,13 +36,15 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} bg-background h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="bg-background text-foreground relative flex min-h-full flex-col">
+      <body className="text-foreground relative flex min-h-full flex-col bg-transparent">
         <Providers>
           <RetroBackground />
-          {children}
+          <div className="relative z-10 flex min-h-full flex-1 flex-col">
+            {children}
+          </div>
           <CursorTrail />
         </Providers>
       </body>
